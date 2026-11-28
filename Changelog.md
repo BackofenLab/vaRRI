@@ -2,7 +2,13 @@
 
 ## Unreleased changes
 
+### Input
+
+- pasting FASTA input directly into the sequence input field opens the FASTA input dialog with the given input
+
 ### Development history
+
+- 2026-11-27 15:09 UTC — Pasting FASTA into the Sequence field opens the import dialog for review. Input errors now match the section heading text size. (#127)
 
 ## Version 2.0.0 · 2026-11-25
 
