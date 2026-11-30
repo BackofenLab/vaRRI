@@ -33,7 +33,7 @@
 | **Color Choice** | Use the color pickers to customize the colors for each sequence. |
 | **Structure** | Dot-bracket structure string. Separate two molecules with `&`. |
 
-Small, unboxed play icons beside the left-hand controls open the corresponding guide.
+Small play icons beside the controls open the corresponding guide. Tab and Shift+Tab skip these icons as you move between inputs and actions.
 By default, hovering or focusing an icon previews its video. Click or tap to keep it open with
 playback controls, captions, a transcript, and a download. Descriptions stay inside
 the player's collapsed **Details and transcript** section. Click the video or its gray enlargement hint to enlarge it. Escape, the close
