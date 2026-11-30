@@ -3,6 +3,7 @@ import { mountViewer } from './helpers/vue-viewer.js';
 
 test('Vue state remains serializable and does not proxy the visualization API', async () => {
   const viewer = await mountViewer();
+  await viewer.view.actions.loadExample('2mol');
   const { isReactive, isProxy } = await import('vue');
   expect(isReactive(viewer.view.state)).toBe(true);
   expect(isProxy(viewer.api)).toBe(false);

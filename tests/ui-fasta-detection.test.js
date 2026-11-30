@@ -22,6 +22,7 @@ test('a sequence edit after dismissal validates even before the FASTA close even
 test('a committed wrapped FASTA record opens as a draft without changing the current structure or names', async () => {
   const viewer = await mountViewer();
   try {
+    await viewer.view.actions.loadExample('2mol');
     const sequence = document.getElementById('sequence');
     const structure = document.getElementById('structure').value;
     const names = viewer.api.getSequenceNames();

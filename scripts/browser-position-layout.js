@@ -11,14 +11,14 @@ export async function exercisePositionLayout(page, origin, output) {
       await page.setViewportSize({ width, height });
       await page.goto(origin + '/index.html' + (embedded
         ? '?showRenderingOnly=1&sequence=AAAA%26UUUU&structure=((..%26..))&forceLayout=0' : ''), { waitUntil: 'networkidle' });
-      await page.waitForFunction(() => document.querySelector('#rendering-canvas circle') &&
-        document.getElementById('rendering-canvas').style.visibility !== 'hidden');
       if (!embedded) {
         await page.locator('#exampleDropdownTrigger').click();
         await page.locator('[data-example]').first().click();
         await page.waitForFunction(() => document.querySelector('#rendering-caption').textContent.trim() &&
           document.getElementById('rendering-canvas').style.visibility !== 'hidden');
       }
+      await page.waitForFunction(() => document.querySelector('#rendering-canvas circle') &&
+        document.getElementById('rendering-canvas').style.visibility !== 'hidden');
       const toggle = page.locator('#viewControlsToggle');
       const panel = page.locator('#viewControlsPanel');
       const readGeometry = () => page.locator('.canvas-workspace').evaluate(element => {

@@ -2,12 +2,7 @@ import { jest } from '@jest/globals';
 import { mountViewer } from './helpers/vue-viewer.js';
 
 const mountSequenceNameViewer = () => mountViewer({
-  modifyExamples(examples) {
-    const example = examples['2mol'];
-    examples['2mol'] = { ...example, vaRRIParams: { ...example.vaRRIParams,
-      fields: { ...example.vaRRIParams.fields, seqName1: 'Seq. 1', seqName2: 'Seq. 2' },
-      annotations: { ...example.vaRRIParams.annotations, textAnnotations: [] } } };
-  },
+  url: 'http://localhost/?sequence=AAAA%26UUUU&structure=((..%26..))',
 });
 
 function changeField(id, value) {

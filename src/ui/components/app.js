@@ -8,7 +8,6 @@ import TextAnnotationPanel from './text-annotation-panel.js';
 import TextAnnotationDialog from './text-annotation-dialog.js';
 import ProfilePanel from './profile-panel.js';
 import ViewerPanel from './viewer-panel.js';
-import HelpPanel from './help-panel.js';
 import NumberDialog from './number-dialog.js';
 import TextDialog from './text-dialog.js';
 import SubseqHighlightDialog from './subseq-highlight-dialog.js';
@@ -23,7 +22,7 @@ export default viewerComponent('VaRRIApp', `
     <div class="controls-column">
       <SequenceInput /><VisualizationSettings /><TextAnnotationPanel />
       <AnnotationPanel kind="regions" /><AnnotationPanel kind="subsequences" /><AnnotationPanel kind="mutations" />
-      <ProfilePanel /><HelpPanel />
+      <ProfilePanel />
     </div>
     <ViewerPanel />
   </main>
@@ -31,5 +30,5 @@ export default viewerComponent('VaRRIApp', `
   <PNGExportDialog /><NumberDialog /><TextDialog /><SubseqHighlightDialog /><RegionHighlightDialog /><MutationDialog /><FastaDialog />
   <TextAnnotationDialog />
 `, { SiteHeader, SiteFooter, SequenceInput, VisualizationSettings, AnnotationPanel, TextAnnotationPanel,
-  ProfilePanel, ViewerPanel, HelpPanel, NumberDialog, TextDialog, SubseqHighlightDialog,
+  ProfilePanel, ViewerPanel, NumberDialog, TextDialog, SubseqHighlightDialog,
   RegionHighlightDialog, MutationDialog, FastaDialog, PNGExportDialog, TextAnnotationDialog });

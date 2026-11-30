@@ -104,6 +104,12 @@ async function main() {
     });
     phase = 'initial viewer load';
     await page.goto(origin + '/index.html', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('#sequence').inputValue(), '');
+    assert.equal(await page.locator('#structure').inputValue(), '');
+    assert.equal(await page.locator('#rendering-canvas svg').count(), 0);
+    assert.equal(await page.locator('#selectedExampleName').textContent(), 'Select an example for preview');
+    await page.locator('#exampleDropdownTrigger').click();
+    await page.locator('[data-example="2mol"]').click();
     await ready(page);
     phase = 'left-panel video guides';
     await exerciseLeftVideoGuides(page, output);

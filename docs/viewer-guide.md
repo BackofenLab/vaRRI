@@ -19,8 +19,8 @@
 ### Usage
 
 1. **Open `index.html`** in a modern browser (Chrome, Firefox, Edge, Safari).
-2. The page loads with a pre-filled 2-molecule example automatically.
-3. Fill in or modify the fields in the left panel:
+2. The viewer opens with empty sequence and structure fields and a blank canvas.
+3. Enter your data in the left panel, or choose **Select an example for preview** to load and draw a built-in example.
 
 
 ### Sequence and Structure Input Fields
@@ -81,13 +81,13 @@ for the editable file format.
 
 ### Example Input
 
-When loading the page, a feature-overview RNA-RNA interaction is automatically rendered.
-Open the **Example** dropdown to choose another RNA-RNA interaction. Each open menu item shows the example name and a short use-case description; after selection, the control shows only the chosen name.
+Open the **Example** dropdown to preview an RNA-RNA interaction. Each option shows its name and a short description. Choosing one fills the inputs and draws the interaction.
 
 | Control | Description |
 |---|---|
 | **Example dropdown** | Loads the feature overview or an existing literature example demonstrating SHAPE profiles, cropping and highlights, or mutations and sequence context. |
-| **✕ Clear** | Clears all input fields, resets the visualisation, and clears the example selection. |
+| **Clear Input Fields** | Clears the input and annotations, resets the visualisation, and clears the example selection. |
+| **Help & Documentation** | Opens the viewer guide in a new tab. |
 
 <div data-help-demo="choose-example"></div>
 

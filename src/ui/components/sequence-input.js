@@ -17,16 +17,19 @@ export default viewerComponent('sequence-input', `<aside class="panel control-pa
         </summary>
         <input id="loadJsonInput" type="file" accept=".json,application/json" hidden @change="actions.selectJSONFile($event)">
         <div class="control-group-body">
-        <div class="video-help-label"><span id="exampleDropdownLabel" class="example-label">Example</span>
-          <VideoHelp clip="choose-example" label="Choose an example" /></div>
         <div class="examples">
+          <span id="exampleDropdownLabel" class="example-label">Example</span>
+          <VideoHelp clip="choose-example" label="Choose an example" />
           <details id="exampleDropdown" class="example-dropdown" v-bind:open="state.exampleOpen" v-on:toggle="state.exampleOpen = $event.target.open" v-on:keydown.esc.prevent="actions.closeExamples()">
             <summary id="exampleDropdownTrigger" aria-labelledby="exampleDropdownLabel selectedExampleName">
               <span id="selectedExampleName">{{ actions.selectedExampleName() }}</span>
             </summary>
             <div id="exampleDropdownOptions" class="example-options" role="group" aria-label="Available examples"><button v-for="(example, key) in examples" v-bind:key="key" type="button" class="example-option" v-bind:data-example="key" v-bind:aria-current="state.selectedExample === key ? 'true' : null" v-on:click="actions.loadExample(key)"><span class="example-option-name">{{ example.nameShort || example.name || key }}</span><span class="example-option-description">{{ example.descriptionShort || example.description }}</span></button></div>
           </details>
-          <button id="clearAllBtn" class="btn btn-secondary btn-sm" type="button" v-on:click="actions.clearAll($event)">✕ Clear</button>
+        </div>
+        <div class="input-actions">
+          <button id="clearAllBtn" class="btn btn-clear btn-sm" type="button" title="Clear the inputs and annotations, reset their settings, and remove the drawing." v-on:click="actions.clearAll($event)">Clear Input Fields</button>
+          <a class="btn btn-primary btn-sm" href="README.html" target="_blank" rel="noopener noreferrer">Help &amp; Documentation</a>
         </div>
         <div class="sequence-input-heading"><label for="sequence">
           Sequences <small>(IUPAC; separate molecules with &amp;)</small>

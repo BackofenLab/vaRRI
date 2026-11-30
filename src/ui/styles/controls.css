@@ -21,6 +21,8 @@
 .btn-info:hover { background: #16617d; }
 .btn-secondary { background: #d8e5f1; color: var(--text-primary); }
 .btn-secondary:hover { background: #c6d8e8; }
+.btn-clear { background: #ffe3e3; color: #812424; }
+.btn-clear:hover { background: #f6cccc; }
 .btn-cite    { background: #d65413; color: #fff; }
 .btn-cite:hover { background: #b13f0f; }
 .btn-shareLink { background: var(--brand-blue); color: #fff; }
@@ -59,13 +61,17 @@ a.btn:active {
   color: #2c4259;
   font-size: .85rem;
   font-weight: 600;
-  margin-bottom: .25rem;
 }
 
-.examples {
+.examples, .input-actions {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: .4rem;
+}
+
+.examples { margin-bottom: .4rem; }
+.input-actions {
+  flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 

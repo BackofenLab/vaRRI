@@ -113,7 +113,7 @@ export function createNavigationActions({ api, state, defaults, initialColors, a
     clearAll, loadAllUrlParameters, loadExample, generateShareableURL, applyBodyClasses,
     getSessionState, applySessionState,
     closeExamples() { state.exampleOpen = false; document.getElementById('exampleDropdownTrigger')?.focus(); },
-    selectedExampleName() { const example = examples[state.selectedExample]; return example?.nameShort || example?.name || 'Select an example'; },
+    selectedExampleName() { const example = examples[state.selectedExample]; return example?.nameShort || example?.name || 'Select an example for preview'; },
     exampleCaption() {
       const example = examples[state.selectedExample];
       return example?.description ? marked.parse(`**Example** *${example.nameShort}*: ${example.description}`) : '';

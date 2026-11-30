@@ -6,6 +6,18 @@ export async function checkExampleDropdownOverlay(page) {
   const options = page.locator('#exampleDropdownOptions');
   const sequence = page.locator('#sequence');
   const before = await sequence.boundingBox();
+  const label = await page.locator('#exampleDropdownLabel').boundingBox();
+  const guide = await page.locator('[data-help-video="choose-example"]').boundingBox();
+  const menu = await trigger.boundingBox();
+  assert.ok(label.x < guide.x && guide.x < menu.x && guide.y < menu.y + menu.height &&
+    menu.y < label.y + label.height, 'The example label, video guide and dropdown share a row');
+  const clear = page.getByRole('button', { name: 'Clear Input Fields' });
+  assert.match(await clear.getAttribute('title'), /clear/i);
+  const help = page.getByRole('link', { name: 'Help & Documentation', exact: true });
+  assert.equal(await help.getAttribute('href'), 'README.html');
+  const clearBox = await clear.boundingBox(), helpBox = await help.boundingBox();
+  assert.ok(clearBox.x < helpBox.x && Math.abs(clearBox.y - helpBox.y) < 2 && clearBox.y >= menu.y + menu.height,
+    'Clear and Help follow the example menu on the next row');
 
   // The native open property changes before its queued toggle event updates Vue.
   const opened = dropdown.evaluate(element => new Promise(resolve =>
