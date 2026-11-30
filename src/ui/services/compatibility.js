@@ -1,16 +1,11 @@
 import { getIndexDictionary } from '../../core/model/indexing.js';
+import { normaliseRegionRange } from '../../core/model/regions.js';
 
 export function getCompatibilityValidationContext(v) {
-  return {
-    '1': {
-      offset: v.offset1,
-      sequence: v.sequence1
-    },
-    '2': {
-      offset: v.offset2,
-      sequence: v.sequence2
-    }
-  };
+  return Object.fromEntries(['1', '2'].map(strand => [strand, {
+    id: `Sequence ${strand}`, offset: v[`offset${strand}`],
+    length: v[`sequence${strand}`]?.length || 0, sequence: v[`sequence${strand}`],
+  }]));
 }
 
 export function getVisibleSequencePositionSets(v) {
@@ -66,21 +61,16 @@ export function validateStartIndexCompatibility(api, args, parseProfiles) {
   }
   const regions = api.getRegionHighlights();
   for (const region of regions) {
-    try {
-      api.createRegionHighlight({
-        sequence1Range: region.sequence1Range,
-        sequence2Range: region.sequence2Range,
-        color: region.color,
-        generated: region.generated
-      }, sequenceContext);
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      return {
-        ok: false,
-        message: `Start index ${region.sequence1Range[0]} is incompatible with region highlight "${region.rangeText}": ${message}`,
-        focusField: 'regionSequence1Start',
-        startField: 'startIndex1'
-      };
+    for (const strand of ['1', '2']) {
+      try { normaliseRegionRange(region[`sequence${strand}Range`], sequenceContext[strand]); }
+      catch (error) {
+        return {
+          ok: false,
+          message: `Start index ${strand} is incompatible with region highlight "${region.rangeText}": ${error.message}`,
+          focusField: `region${strand}`,
+          startField: `startIndex${strand}`
+        };
+      }
     }
   }
   const mutations = api.getPointMutations();

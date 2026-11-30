@@ -1,9 +1,10 @@
 import { viewerComponent } from './context.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 export default viewerComponent('text-annotation-panel', `<aside class="panel control-panel" aria-label="Text annotations">
   <details class="control-group" name="controls-accordion">
-    <summary>Text Annotations <span id="textAnnotationCounterUI" class="list-counter">{{ state.annotations.texts.length ? '(' + state.annotations.texts.length + ')' : '' }}</span></summary>
+    <summary>Text Annotations <SectionError section="texts" /> <span id="textAnnotationCounterUI" class="list-counter">{{ state.annotations.texts.length ? '(' + state.annotations.texts.length + ')' : '' }}</span></summary>
     <div class="control-group-body">
       <p class="text-annotation-hint">Drag an unpositioned label onto the drawing. Drag labels in the drawing to move them.</p>
       <ul id="text-annotation-list" class="highlight-list">
@@ -33,4 +34,4 @@ export default viewerComponent('text-annotation-panel', `<aside class="panel con
       </div>
     </div>
   </details>
-</aside>`, { VideoHelp });
+</aside>`, { VideoHelp, SectionError });

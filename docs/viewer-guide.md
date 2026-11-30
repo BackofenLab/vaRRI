@@ -22,6 +22,8 @@
 2. The viewer opens with empty fields. The canvas prompts you for an RNA sequence and its structure. If a later edit prevents rendering, the prompt tells you what to check.
 3. Enter your data in the left panel, or choose **Select an example for preview** to load and draw a built-in example.
 
+A white cross on a red background marks each section with an input error, including folded sections. Hover over the cross for the error message.
+
 
 ### Sequence and Structure Input Fields
 

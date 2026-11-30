@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 export async function checkFastaInput(page) {
   const sequence = page.locator('#sequence');
   const dialog = page.locator('#fastaDialog');
+  const button = page.locator('#fastaInputBtn');
   const draft = dialog.locator('#fastaInput');
   const source = '  >first description\nACGU\n((..\n>second\nUGCA\n..))\n';
 
   // Copy in the manual dialog so a real paste also exercises focus and blur.
-  await page.locator('#fastaInputBtn').click();
+  const manualButton = await button.boundingBox();
+  await button.click();
   const manual = await dialog.boundingBox();
   await draft.fill(source);
   await draft.press('ControlOrMeta+a');
@@ -28,10 +30,13 @@ export async function checkFastaInput(page) {
   assert.equal(await error.evaluate(fontSize), await heading.evaluate(fontSize));
 
   await sequence.press('ControlOrMeta+a');
+  const pasteButton = await button.boundingBox();
   await sequence.press('ControlOrMeta+v');
   await dialog.waitFor({ state: 'visible' });
   const automatic = await dialog.boundingBox();
-  assert.ok(Math.abs(automatic.x - manual.x) <= 1 && Math.abs(automatic.y - manual.y) <= 1,
+  // Validation indicators can move the button between the two activations.
+  assert.ok(Math.abs((automatic.x - pasteButton.x) - (manual.x - manualButton.x)) <= 1 &&
+    Math.abs((automatic.y - pasteButton.y) - (manual.y - manualButton.y)) <= 1,
     'Pasting opens the dialog at the FASTA button');
   assert.equal(await sequence.inputValue(), '');
   assert.equal(await draft.inputValue(), source);

@@ -27,6 +27,7 @@ export function createProfilesController({ api, state, actions }) {
   function resetProfileForm() {
     actions.resetFields(['profileData1', 'profileIdxRef1', 'profileColor1', 'profileColorRepresentsOne1',
       'profileData2', 'profileIdxRef2', 'profileColor2', 'profileColorRepresentsOne2']);
+    if (fields.sequence || fields.structure) actions.runVisualization();
   }
   return { getProfileIndexReference, convertCsvProfileData, parseProfileLines,
     getOriginalProfileSequencePositions, mapProfileDataToAccessData, parseProfileAccessData, resetProfileForm };

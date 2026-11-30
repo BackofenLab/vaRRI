@@ -23,10 +23,7 @@ export function createValidationController({ api, state, actions }) {
 
   function getSequenceContext() {
     const validated = api.validate(getBaseVisualizationArgs());
-    return Object.fromEntries(['1', '2'].map(sequence => [sequence, {
-      id: `Sequence ${sequence}`, offset: validated[`offset${sequence}`],
-      length: validated[`sequence${sequence}`]?.length || 0, sequence: validated[`sequence${sequence}`],
-    }]));
+    return getCompatibilityValidationContext(validated);
   }
 
   function validateStartIndexCompatibility(args) {

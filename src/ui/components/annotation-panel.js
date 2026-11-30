@@ -1,5 +1,6 @@
 import { computed, inject } from 'vue';
 import { VIEWER_CONTEXT } from './context.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 const CONFIG = {
@@ -16,7 +17,7 @@ const CONFIG = {
 };
 
 export default {
-  components: { VideoHelp },
+  components: { VideoHelp, SectionError },
   name: 'AnnotationPanel', props: { kind: { type: String, required: true } },
   setup(props) {
     const context = inject(VIEWER_CONTEXT);
@@ -25,7 +26,7 @@ export default {
   },
   template: `<aside class="panel control-panel" :aria-label="config.aria">
     <details class="control-group" name="controls-accordion">
-      <summary>{{ config.title }} <span :id="config.counter" class="list-counter">{{ items.length ? '(' + items.length + ')' : '' }}</span></summary>
+      <summary>{{ config.title }} <SectionError :section="kind" /> <span :id="config.counter" class="list-counter">{{ items.length ? '(' + items.length + ')' : '' }}</span></summary>
       <div class="control-group-body">
         <div v-if="kind === 'regions'" class="label-dropdown-col-row">
           <div class="video-help-label"><label for="backgroundhighlighting">Highlight of RRI region:</label>

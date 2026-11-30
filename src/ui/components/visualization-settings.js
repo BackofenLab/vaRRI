@@ -1,9 +1,10 @@
 import { viewerComponent } from './context.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 export default viewerComponent('visualization-settings', `<aside class="panel control-panel" aria-label="Visualization settings">
       <details class="control-group" name="controls-accordion">
-        <summary class="section-header"><span>Visualization Settings</span>
+        <summary class="section-header"><span>Visualization Settings <SectionError section="settings" /></span>
           <span id="full-screen-menu" class="section-header-action" @click.stop @keydown.stop>
             <input type="checkbox" id="hideFooterAndHeader" v-bind:checked="state.fields.hideFooterAndHeader" v-on:input="actions.inputField('hideFooterAndHeader', $event)" v-on:change="actions.commitField('hideFooterAndHeader', $event)">
             <label for="hideFooterAndHeader" title="Toogle to Full Screen mode.">Full Screen</label>
@@ -63,4 +64,4 @@ export default viewerComponent('visualization-settings', `<aside class="panel co
           </div>
         </div>
       </details>
-    </aside>`, { VideoHelp });
+    </aside>`, { VideoHelp, SectionError });

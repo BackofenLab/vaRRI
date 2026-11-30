@@ -1,9 +1,10 @@
 import { viewerComponent } from './context.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 export default viewerComponent('sequence-input', `<aside class="panel control-panel" aria-label="Sequence and structure input">
       <details class="control-group" name="controls-accordion" open="">
-        <summary class="section-header"><span>Sequence &amp; Structure Input</span>
+        <summary class="section-header"><span>Sequence &amp; Structure Input <SectionError section="input" /></span>
           <span class="section-header-action">
           <VideoHelp clip="store-load-session" label="Store and load a session" />
           <button id="loadJsonBtn" class="btn btn-secondary btn-sm" type="button"
@@ -105,4 +106,4 @@ export default viewerComponent('sequence-input', `<aside class="panel control-pa
         </div>
       </details>
       <div id="msg" v-bind:class="state.message.text ? state.message.type : ''" v-show="state.message.text">{{ state.message.text }}</div>
-    </aside>`, { VideoHelp });
+    </aside>`, { VideoHelp, SectionError });

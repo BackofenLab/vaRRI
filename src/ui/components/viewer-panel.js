@@ -1,5 +1,6 @@
 import { viewerComponent } from './context.js';
 import CanvasHelpDialog from './canvas-help-dialog.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 export default viewerComponent('viewer-panel', `<section class="result-panel">
@@ -8,7 +9,7 @@ export default viewerComponent('viewer-panel', `<section class="result-panel">
         aria-controls="viewControlsPanel" v-bind:aria-expanded="state.viewControlsOpen"
         v-bind:title="state.viewControlsOpen ? 'Hide view controls' : 'Show view controls'"
         v-on:click="actions.toggleViewControls()">
-        <span class="view-controls-toggle-label">View controls</span>
+        <span class="view-controls-toggle-label">View controls <SectionError section="view" /></span>
         <span class="view-controls-toggle-arrow" aria-hidden="true">{{ state.viewControlsOpen ? '›' : '‹' }}</span>
       </button>
       <aside id="viewControlsPanel" class="view-controls-panel" aria-label="View controls"
@@ -75,4 +76,4 @@ export default viewerComponent('viewer-panel', `<section class="result-panel">
       <a href="citation.html" class="btn btn-cite btn-sm">🤍 Cite vaRRI</a></span>
     </div>
     <CanvasHelpDialog />
-  </section>`, { CanvasHelpDialog, VideoHelp });
+  </section>`, { CanvasHelpDialog, VideoHelp, SectionError });

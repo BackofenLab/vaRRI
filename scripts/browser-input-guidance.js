@@ -36,8 +36,33 @@ export async function checkInputGuidance(page) {
   await structure.fill('....');
   await structure.press('Tab');
   await svg.waitFor();
+  await checkFoldedProfileError(page);
   await page.getByRole('button', { name: 'Clear Input Fields' }).click();
   await prompt.waitFor();
   assert.match(await prompt.innerText(), /RNA sequence/);
   assert.equal(await svg.count(), 0);
+}
+
+async function checkFoldedProfileError(page) {
+  const inputs = page.getByRole('complementary', { name: 'Sequence and structure input' });
+  const profiles = page.getByRole('complementary', { name: 'Probability profiles' });
+  const profileHeading = profiles.locator('summary');
+  await profileHeading.click();
+  await page.locator('#profileIdxRef1').selectOption('start');
+  await page.locator('#profileData1').fill('1 0.4');
+  await inputs.locator('summary').first().click();
+  const start = page.locator('#startIndex1');
+  await start.fill('10');
+  await start.press('Tab');
+  const marker = profileHeading.getByRole('img', { name: /input error/i });
+  await marker.waitFor();
+  assert.match(await marker.getAttribute('title'), /profile index 1/i);
+  assert.equal(await profiles.locator('details').evaluate(panel => panel.open), false);
+  assert.equal(await inputs.locator('summary .section-error').count(), 1);
+  assert.match(await page.locator('.canvas-prompt').innerText(), /inconsistent/);
+  await profileHeading.click();
+  await page.locator('#profileClearBtn').click();
+  await page.locator('#rendering-canvas svg').waitFor();
+  assert.equal(await page.locator('.section-error').count(), 0);
+  await inputs.locator('summary').first().click();
 }
