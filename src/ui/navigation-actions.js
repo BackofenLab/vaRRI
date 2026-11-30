@@ -15,7 +15,7 @@ export function createNavigationActions({ api, state, defaults, initialColors, a
     copiedTimer = null;
     state.shareCopied = false;
     actions.cancelPNGExport();
-    actions.cancelRendering();
+    actions.clearCanvas();
     actions.clearInputCaret();
     state.selectedExample = null;
     state.exampleOpen = false;
@@ -29,9 +29,6 @@ export function createNavigationActions({ api, state, defaults, initialColors, a
     state.rotation = state.rotationPreview = 0;
     state.showFullPage = false;
     actions.clearAllFieldErrors(); actions.clearMsg();
-    const canvas = document.getElementById('rendering-canvas');
-    canvas?.replaceChildren();
-    if (canvas) canvas.style.visibility = '';
   }
   function applyBodyClasses() {
     document.body.classList.toggle('hide-footer-and-header', state.fields.hideFooterAndHeader);

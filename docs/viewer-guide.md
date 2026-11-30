@@ -19,7 +19,7 @@
 ### Usage
 
 1. **Open `index.html`** in a modern browser (Chrome, Firefox, Edge, Safari).
-2. The viewer opens with empty sequence and structure fields and a blank canvas.
+2. The viewer opens with empty fields. The canvas prompts you for an RNA sequence and its structure. If a later edit prevents rendering, the prompt tells you what to check.
 3. Enter your data in the left panel, or choose **Select an example for preview** to load and draw a built-in example.
 
 

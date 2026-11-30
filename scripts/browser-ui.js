@@ -10,6 +10,7 @@ import { exercisePositionControlsUI } from './browser-position-ui.js';
 import { exerciseTextAnnotationUI } from './browser-text-ui.js';
 import { exerciseSequenceNames } from './browser-sequence-names.js';
 import { checkFastaInput } from './browser-fasta-input.js';
+import { checkInputGuidance } from './browser-input-guidance.js';
 import { exerciseLeftVideoGuides } from './browser-left-video-guides.js';
 import { checkInputHighlights } from './browser-input-highlights.js';
 import { checkCrossingRriExample } from './browser-crossing-rri.js';
@@ -108,6 +109,7 @@ async function main() {
     assert.equal(await page.locator('#structure').inputValue(), '');
     assert.equal(await page.locator('#rendering-canvas svg').count(), 0);
     assert.equal(await page.locator('#selectedExampleName').textContent(), 'Select an example for preview');
+    await checkInputGuidance(page);
     await page.locator('#exampleDropdownTrigger').click();
     await page.locator('[data-example="2mol"]').click();
     await ready(page);

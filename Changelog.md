@@ -8,6 +8,7 @@
 
 ### Development history
 
+- 2026-11-30 13:14 UTC — The canvas explains missing or inconsistent input and removes an outdated drawing when validation fails. (#129)
 - 2026-11-30 13:13 UTC — Tab and Shift+Tab move between editor controls and skip inline video guide buttons. (#129)
 - 2026-11-30 13:12 UTC — The viewer starts empty. Choose an example beside its video guide, clear the inputs, or open the documentation from the input panel. (#129, #130)
 - 2026-11-27 15:09 UTC — Pasting FASTA into the Sequence field opens the import dialog for review. Input errors now match the section heading text size. (#127)

@@ -22,7 +22,7 @@ test('boots through bound UI actions without inline handlers', async () => {
   expect(viewControlsToggle.getAttribute('aria-expanded')).toBe('true');
   expect(viewControlsPanel.style.display).not.toBe('none');
   expect([...canvasWorkspace.children]).toEqual([
-    viewControlsToggle, viewControlsPanel, document.getElementById('rendering-canvas'),
+    viewControlsToggle, viewControlsPanel, document.getElementById('rendering-canvas'), document.querySelector('.canvas-prompt'),
   ]);
   expect(viewControlsPanel.contains(document.getElementById('rotationSlider'))).toBe(true);
   expect(viewControlsPanel.contains(document.getElementById('cropping'))).toBe(true);

@@ -62,6 +62,7 @@ export default viewerComponent('viewer-panel', `<section class="result-panel">
       </aside>
       <div id="rendering-canvas" tabindex="0" @pointerdown.capture="actions.closeViewControls()" @dragover="actions.overTextAnnotationCanvas($event)"
         @dragleave="actions.leaveTextAnnotationCanvas($event)" @drop="actions.dropTextAnnotation($event)"></div>
+      <p v-if="state.canvasPrompt" class="canvas-prompt" role="status">{{ state.canvasPrompt }}</p>
     </div>
     <div id="rendering-caption" v-html="actions.exampleCaption()" v-show="state.selectedExample"></div>
     <div class="export-bar">
