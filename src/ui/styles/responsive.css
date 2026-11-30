@@ -15,7 +15,7 @@
   border-color: #e74c3c;
   background: #fff5f5;
 }
-.start-index-label-row.has-error > .field-tooltip {
+.start-index-label-row.has-error > input[type="number"]:focus + .field-tooltip {
   display: block;
 }
 .field-tooltip {

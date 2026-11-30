@@ -8,6 +8,7 @@
 
 ### Development history
 
+- 2026-11-30 13:53 UTC — Clear and Help share a size, section errors have larger tooltips, and incompatible subsequence highlights have red outlines. (#129, PR #131)
 - 2026-11-30 13:17 UTC — Section headings show a red cross with error details until all fields in the section are valid. (#129)
 - 2026-11-30 13:14 UTC — The canvas explains missing or inconsistent input and removes an outdated drawing when validation fails. (#129)
 - 2026-11-30 13:13 UTC — Tab and Shift+Tab move between editor controls and skip inline video guide buttons. (#129)

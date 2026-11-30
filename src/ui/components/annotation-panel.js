@@ -42,7 +42,8 @@ export default {
           <li v-for="item in items" :key="item.id" class="highlight-item" :class="[config.itemClass, {generated:item.generated, active:state.fields[config.edit] === String(item.id)}]"
             :data-highlight-id="kind === 'subsequences' ? item.id : null" :data-region-id="kind === 'regions' ? item.id : null" :data-mutation-id="kind === 'mutations' ? item.id : null">
             <button type="button" class="highlight-item-main" :disabled="!!item.generated"
-              :title="item.generated ? 'Generated region highlight' : 'Click to edit ' + config.itemName"
+              :aria-invalid="kind === 'subsequences' && state.subsequenceErrors[item.id] ? 'true' : null"
+              :title="(kind === 'subsequences' && state.subsequenceErrors[item.id]) || (item.generated ? 'Generated region highlight' : 'Click to edit ' + config.itemName)"
               :style="{borderLeft:'10px solid ' + (kind === 'mutations' ? item.color : colors.cssColorToRGB(item.color,item.alpha))}"
               @click="actions.editAnnotation(kind,item,$event)">{{ actions.annotationLabel(kind,item) }}</button>
             <button v-if="!item.generated" type="button" class="highlight-delete" :aria-label="'Remove ' + config.itemName + ' ' + item.id"

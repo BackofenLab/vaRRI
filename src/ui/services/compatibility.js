@@ -21,13 +21,12 @@ export function getVisibleSequencePositionSets(v) {
   return visible;
 }
 
+export function withoutAnnotations(args) {
+  return { ...args, subsequenceHighlights: [], regionHighlights: [], pointMutations: [] };
+}
+
 export function validateStartIndexCompatibility(api, args, parseProfiles) {
-  const argsWithoutAnnotations = {
-    ...args,
-    subsequenceHighlights: [],
-    regionHighlights: [],
-    pointMutations: []
-  };
+  const argsWithoutAnnotations = withoutAnnotations(args);
   let validatedBase;
   try {
     validatedBase = api.validate(argsWithoutAnnotations);
@@ -41,8 +40,8 @@ export function validateStartIndexCompatibility(api, args, parseProfiles) {
   }
   const sequenceContext = getCompatibilityValidationContext(validatedBase);
   const visiblePositions = getVisibleSequencePositionSets(validatedBase);
-  const highlights = api.getSubsequenceHighlights();
-  for (const highlight of highlights) {
+  const highlightErrors = [];
+  for (const highlight of api.getSubsequenceHighlights()) {
     try {
       api.createSubsequenceHighlight({
         sequence: highlight.sequence,
@@ -51,13 +50,15 @@ export function validateStartIndexCompatibility(api, args, parseProfiles) {
       }, sequenceContext);
     } catch (err) {
       const message = err && err.message ? err.message : String(err);
-      return {
-        ok: false,
+      highlightErrors.push({
+        id: highlight.id,
         message: `Start index ${highlight.sequence} is incompatible with subsequence highlight "${highlight.rangeText}": ${message}`,
-        focusField: 'subseqRange',
         startField: highlight.sequence === '1' ? 'startIndex1' : 'startIndex2'
-      };
+      });
     }
+  }
+  if (highlightErrors.length) {
+    return { ok: false, message: highlightErrors[0].message, highlightErrors };
   }
   const regions = api.getRegionHighlights();
   for (const region of regions) {

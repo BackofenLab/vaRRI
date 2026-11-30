@@ -56,7 +56,19 @@ async function checkFoldedProfileError(page) {
   await start.press('Tab');
   const marker = profileHeading.getByRole('img', { name: /input error/i });
   await marker.waitFor();
-  assert.match(await marker.getAttribute('title'), /profile index 1/i);
+  await marker.locator('svg').hover();
+  const tooltip = marker.locator('[role="tooltip"]');
+  await tooltip.waitFor();
+  assert.match(await tooltip.innerText(), /profile index 1/i);
+  assert.ok(await tooltip.evaluate(element => {
+    const style = getComputedStyle(element);
+    const box = element.getBoundingClientRect();
+    return parseFloat(style.fontSize) > parseFloat(getComputedStyle(element.closest('summary')).fontSize) &&
+      style.backgroundColor === getComputedStyle(document.getElementById('msg')).backgroundColor &&
+      box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+  }), 'The section tooltip is larger than the heading and uses the error banner background');
+  await page.keyboard.press('Escape');
+  await tooltip.waitFor({ state: 'hidden' });
   assert.equal(await profiles.locator('details').evaluate(panel => panel.open), false);
   assert.equal(await inputs.locator('summary .section-error').count(), 1);
   assert.match(await page.locator('.canvas-prompt').innerText(), /inconsistent/);
