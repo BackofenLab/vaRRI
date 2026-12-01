@@ -19,8 +19,10 @@
 ### Usage
 
 1. **Open `index.html`** in a modern browser (Chrome, Firefox, Edge, Safari).
-2. The page loads with a pre-filled 2-molecule example automatically.
-3. Fill in or modify the fields in the left panel:
+2. The viewer opens with empty fields. The canvas prompts you for an RNA sequence and its structure. If a later edit prevents rendering, the prompt tells you what to check.
+3. Enter your data in the left panel, or choose **Select an example for preview** to load and draw a built-in example.
+
+A white cross on a red background marks each section with an input error, including folded sections. Hover over the cross or focus the section heading to read the message. If a start index puts a subsequence highlight, either range of a region highlight, or a point mutation outside its strand, the affected entry has a red outline. Edit the range or mutation position, or correct the start index. Each outline clears as soon as its entry is valid.
 
 
 ### Sequence and Structure Input Fields
@@ -33,7 +35,7 @@
 | **Color Choice** | Use the color pickers to customize the colors for each sequence. |
 | **Structure** | Dot-bracket structure string. Separate two molecules with `&`. |
 
-Small, unboxed play icons beside the left-hand controls open the corresponding guide.
+Small play icons beside the controls open the corresponding guide. Tab and Shift+Tab skip these icons as you move between inputs and actions.
 By default, hovering or focusing an icon previews its video. Click or tap to keep it open with
 playback controls, captions, a transcript, and a download. Descriptions stay inside
 the player's collapsed **Details and transcript** section. Click the video or its gray enlargement hint to enlarge it. Escape, the close
@@ -81,13 +83,13 @@ for the editable file format.
 
 ### Example Input
 
-When loading the page, a feature-overview RNA-RNA interaction is automatically rendered.
-Open the **Example** dropdown to choose another RNA-RNA interaction. Each open menu item shows the example name and a short use-case description; after selection, the control shows only the chosen name.
+Open the **Example** dropdown to preview an RNA-RNA interaction. Each option shows its name and a short description. Choosing one fills the inputs and draws the interaction.
 
 | Control | Description |
 |---|---|
 | **Example dropdown** | Loads the feature overview or an existing literature example demonstrating SHAPE profiles, cropping and highlights, or mutations and sequence context. |
-| **✕ Clear** | Clears all input fields, resets the visualisation, and clears the example selection. |
+| **Clear Input Fields** | Clears the input and annotations, resets the visualisation, and clears the example selection. |
+| **Help & Documentation** | Opens the viewer guide in a new tab. |
 
 <div data-help-demo="choose-example"></div>
 

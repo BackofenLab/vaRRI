@@ -1,16 +1,11 @@
 import { getIndexDictionary } from '../../core/model/indexing.js';
+import { normaliseRegionRange } from '../../core/model/regions.js';
 
 export function getCompatibilityValidationContext(v) {
-  return {
-    '1': {
-      offset: v.offset1,
-      sequence: v.sequence1
-    },
-    '2': {
-      offset: v.offset2,
-      sequence: v.sequence2
-    }
-  };
+  return Object.fromEntries(['1', '2'].map(strand => [strand, {
+    id: `Sequence ${strand}`, offset: v[`offset${strand}`],
+    length: v[`sequence${strand}`]?.length || 0, sequence: v[`sequence${strand}`],
+  }]));
 }
 
 export function getVisibleSequencePositionSets(v) {
@@ -26,13 +21,12 @@ export function getVisibleSequencePositionSets(v) {
   return visible;
 }
 
+export function withoutAnnotations(args) {
+  return { ...args, subsequenceHighlights: [], regionHighlights: [], pointMutations: [] };
+}
+
 export function validateStartIndexCompatibility(api, args, parseProfiles) {
-  const argsWithoutAnnotations = {
-    ...args,
-    subsequenceHighlights: [],
-    regionHighlights: [],
-    pointMutations: []
-  };
+  const argsWithoutAnnotations = withoutAnnotations(args);
   let validatedBase;
   try {
     validatedBase = api.validate(argsWithoutAnnotations);
@@ -46,70 +40,37 @@ export function validateStartIndexCompatibility(api, args, parseProfiles) {
   }
   const sequenceContext = getCompatibilityValidationContext(validatedBase);
   const visiblePositions = getVisibleSequencePositionSets(validatedBase);
-  const highlights = api.getSubsequenceHighlights();
-  for (const highlight of highlights) {
-    try {
-      api.createSubsequenceHighlight({
-        sequence: highlight.sequence,
-        range: highlight.range,
-        color: highlight.color
-      }, sequenceContext);
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      return {
-        ok: false,
-        message: `Start index ${highlight.sequence} is incompatible with subsequence highlight "${highlight.rangeText}": ${message}`,
-        focusField: 'subseqRange',
-        startField: highlight.sequence === '1' ? 'startIndex1' : 'startIndex2'
-      };
+  const annotationErrors = [];
+  function checkAnnotation(kind, id, strand, description, validate, focusField) {
+    try { validate(); }
+    catch (error) {
+      annotationErrors.push({
+        kind, id, focusField, startField: `startIndex${strand}`,
+        message: `Start index ${strand} is incompatible with ${description}: ${error?.message || String(error)}`,
+      });
     }
   }
-  const regions = api.getRegionHighlights();
-  for (const region of regions) {
-    try {
-      api.createRegionHighlight({
-        sequence1Range: region.sequence1Range,
-        sequence2Range: region.sequence2Range,
-        color: region.color,
-        generated: region.generated
-      }, sequenceContext);
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      return {
-        ok: false,
-        message: `Start index ${region.sequence1Range[0]} is incompatible with region highlight "${region.rangeText}": ${message}`,
-        focusField: 'regionSequence1Start',
-        startField: 'startIndex1'
-      };
+
+  for (const highlight of api.getSubsequenceHighlights()) {
+    checkAnnotation('subsequences', highlight.id, highlight.sequence, `subsequence highlight "${highlight.rangeText}"`,
+      () => api.createSubsequenceHighlight(highlight, sequenceContext));
+  }
+  for (const region of api.getRegionHighlights()) {
+    for (const strand of ['1', '2']) {
+      checkAnnotation('regions', region.id, strand, `region highlight "${region.rangeText}"`,
+        () => normaliseRegionRange(region[`sequence${strand}Range`], sequenceContext[strand]), `region${strand}`);
     }
   }
-  const mutations = api.getPointMutations();
-  for (const mutation of mutations) {
-    try {
-      const normalized = api.createPointMutation({
-        sequence: mutation.sequence,
-        position: mutation.position,
-        replacement: mutation.replacement,
-        color: mutation.color
-      }, sequenceContext);
+  for (const mutation of api.getPointMutations()) {
+    checkAnnotation('mutations', mutation.id, mutation.sequence, `mutation at ${mutation.position}`, () => {
+      const normalized = api.createPointMutation(mutation, sequenceContext);
       if (!visiblePositions[normalized.sequence].has(normalized.position)) {
-        return {
-          ok: false,
-          message: `Start index ${normalized.sequence} is incompatible with mutation ${normalized.labelText}.`,
-          focusField: 'mutationPosition',
-          startField: normalized.sequence === '1' ? 'startIndex1' : 'startIndex2'
-        };
+        throw new Error(`Mutation ${normalized.labelText} is outside the visible sequence.`);
       }
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      const mutationSeq = String(mutation.sequence);
-      return {
-        ok: false,
-        message: `Start index ${mutationSeq} is incompatible with mutation at ${mutation.position}: ${message}`,
-        focusField: 'mutationPosition',
-        startField: mutationSeq === '1' ? 'startIndex1' : 'startIndex2'
-      };
-    }
+    }, 'mutationPosition');
+  }
+  if (annotationErrors.length) {
+    return { ok: false, message: annotationErrors[0].message, annotationErrors };
   }
   try {
     parseProfiles(validatedBase, argsWithoutAnnotations);

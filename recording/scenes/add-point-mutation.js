@@ -13,6 +13,7 @@ export default {
   async prepare(page) {
     await openPanel(page, '#mutationSubmitBtn');
     await page.addStyleTag({ content: `
+      #mutationDialog { top: 55vh !important; }
       #mutationDialog .mutationInput {
         grid-template-columns: 60px minmax(0, 1fr) 60px 44px;
       }

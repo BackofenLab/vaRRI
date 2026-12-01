@@ -2,14 +2,13 @@ import { jest } from '@jest/globals';
 import { mountViewer } from './helpers/vue-viewer.js';
 
 test('boots through bound UI actions without inline handlers', async () => {
-  const { dom, api: vaRRI, renderSpy, view, examples: catalog, flush, close } = await mountViewer();
+  const { api: vaRRI, renderSpy, view, examples: catalog, flush, close } = await mountViewer();
 
-  expect(renderSpy).toHaveBeenCalled();
+  expect(renderSpy).not.toHaveBeenCalled();
   expect(document.getElementById('msg').textContent).toBe('');
-  expect(document.getElementById('sequence').value).not.toBe('');
-  expect(document.getElementById('subseqCounterUI').textContent).toBe('(2)');
-  expect(document.getElementById('regionCounterUI').textContent).toBe('(1)');
-  expect(document.getElementById('mutationCounterUI').textContent).toBe('(2)');
+  expect(document.getElementById('sequence').value).toBe('');
+  expect(document.getElementById('structure').value).toBe('');
+  expect(view.state.errors).toEqual({});
 
   const inputPanel = document.querySelector('aside.control-panel > details');
   expect(inputPanel.open).toBe(true);
@@ -23,7 +22,7 @@ test('boots through bound UI actions without inline handlers', async () => {
   expect(viewControlsToggle.getAttribute('aria-expanded')).toBe('true');
   expect(viewControlsPanel.style.display).not.toBe('none');
   expect([...canvasWorkspace.children]).toEqual([
-    viewControlsToggle, viewControlsPanel, document.getElementById('rendering-canvas'),
+    viewControlsToggle, viewControlsPanel, document.getElementById('rendering-canvas'), document.querySelector('.canvas-prompt'),
   ]);
   expect(viewControlsPanel.contains(document.getElementById('rotationSlider'))).toBe(true);
   expect(viewControlsPanel.contains(document.getElementById('cropping'))).toBe(true);
@@ -69,13 +68,8 @@ test('boots through bound UI actions without inline handlers', async () => {
     expect(button.querySelector('.example-option-description').textContent.trim()).not.toBe('');
   });
 
-  const defaultButton = options.querySelector('[data-example="2mol"]');
-  const defaultName = defaultButton.querySelector('.example-option-name').textContent;
-  const defaultDescription = defaultButton.querySelector('.example-option-description').textContent;
-  expect(document.getElementById('selectedExampleName').textContent).toBe(defaultName);
-  expect(trigger.textContent.trim()).toBe(defaultName);
-  expect(trigger.textContent).not.toContain(defaultDescription);
-  expect(defaultButton.getAttribute('aria-current')).toBe('true');
+  expect(trigger.textContent.trim()).toBe('Select an example for preview');
+  expect(options.querySelector('[aria-current="true"]')).toBeNull();
 
   const freeTails = document.getElementById('forceLayoutFreeTails');
   const pullCrossing = document.getElementById('forceLayoutPullCrossing');
@@ -151,7 +145,7 @@ test('boots through bound UI actions without inline handlers', async () => {
   expect(document.getElementById('profileCounterUI').textContent).toBe('');
 
   await selectExample('2mol');
-  expect(trigger.textContent.trim()).toBe(defaultName);
+  expect(trigger.textContent.trim()).toBe(catalog['2mol'].nameShort);
   expect(document.getElementById('subseqCounterUI').textContent).toBe('(2)');
   expect(document.getElementById('regionCounterUI').textContent).toBe('(1)');
   expect(document.getElementById('mutationCounterUI').textContent).toBe('(2)');
@@ -175,7 +169,7 @@ test('boots through bound UI actions without inline handlers', async () => {
   await flush();
   expect(document.getElementById('sequence').value).toBe('');
   expect(document.getElementById('subseqCounterUI').textContent).toBe('');
-  expect(document.getElementById('selectedExampleName').textContent).toBe('Select an example');
+  expect(document.getElementById('selectedExampleName').textContent).toBe('Select an example for preview');
   expect(options.querySelectorAll('[aria-current="true"]')).toHaveLength(0);
 
   await close();

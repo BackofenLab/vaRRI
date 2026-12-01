@@ -1,5 +1,5 @@
 import {
-  getCompatibilityValidationContext, getVisibleSequencePositionSets,
+  getCompatibilityValidationContext, getVisibleSequencePositionSets, withoutAnnotations,
   validateStartIndexCompatibility as checkCompatibility,
 } from '../services/compatibility.js';
 
@@ -22,11 +22,8 @@ export function createValidationController({ api, state, actions }) {
   }
 
   function getSequenceContext() {
-    const validated = api.validate(getBaseVisualizationArgs());
-    return Object.fromEntries(['1', '2'].map(sequence => [sequence, {
-      id: `Sequence ${sequence}`, offset: validated[`offset${sequence}`],
-      length: validated[`sequence${sequence}`]?.length || 0, sequence: validated[`sequence${sequence}`],
-    }]));
+    const validated = api.validate(withoutAnnotations(getBaseVisualizationArgs()));
+    return getCompatibilityValidationContext(validated);
   }
 
   function validateStartIndexCompatibility(args) {
@@ -70,14 +67,19 @@ export function createValidationController({ api, state, actions }) {
         valid = false;
       }
     }
-    if (valid) {
-      const compatibility = validateStartIndexCompatibility(args);
-      if (!compatibility.ok) {
-        if (compatibility.startField) actions.setFieldError(compatibility.startField, compatibility.message);
-        if (compatibility.focusField) actions.setFieldError(compatibility.focusField, compatibility.message);
-        actions.showMsg(compatibility.message, 'error');
-        valid = false;
-      }
+    const compatibility = validateStartIndexCompatibility(args);
+    for (const { kind, id, startField, focusField, message } of compatibility.annotationErrors || []) {
+      const errors = state.annotationErrors[kind];
+      errors[id] ??= [];
+      errors[id].push(message);
+      if (focusField && !state.errors[focusField]) actions.setFieldError(focusField, message);
+      if (!state.errors[startField]) actions.setFieldError(startField, message);
+    }
+    if (valid && !compatibility.ok) {
+      if (compatibility.startField) actions.setFieldError(compatibility.startField, compatibility.message);
+      if (compatibility.focusField) actions.setFieldError(compatibility.focusField, compatibility.message);
+      actions.showMsg(compatibility.message, 'error');
+      valid = false;
     }
     return valid;
   }

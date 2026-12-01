@@ -5,9 +5,19 @@
 ### Input
 
 - pasting FASTA input directly into the sequence input field opens the FASTA input dialog with the given input
+- section headers show an error icon if one of its inputs is inconsistent
+- no example preloaded (empty initial canvas)
+- canvas shows user guiding text for missing or inconsistent input
+- "Clear Fields" and "Help" buttons are now more present in "Sequence & Structure Input" section
 
 ### Development history
 
+- 2026-12-01 14:12 UTC — Region highlights and point mutations now show a red outline when a start index makes them invalid. Each outline clears when its annotation is valid again. (PR #132)
+- 2026-11-30 13:53 UTC — Clear and Help share a size, section errors have larger tooltips, and incompatible subsequence highlights have red outlines. (#129, PR #131)
+- 2026-11-30 13:17 UTC — Section headings show a red cross with error details until all fields in the section are valid. (#129)
+- 2026-11-30 13:14 UTC — The canvas explains missing or inconsistent input and removes an outdated drawing when validation fails. (#129)
+- 2026-11-30 13:13 UTC — Tab and Shift+Tab move between editor controls and skip inline video guide buttons. (#129)
+- 2026-11-30 13:12 UTC — The viewer starts empty. Choose an example beside its video guide, clear the inputs, or open the documentation from the input panel. (#129, #130)
 - 2026-11-27 15:09 UTC — Pasting FASTA into the Sequence field opens the import dialog for review. Input errors now match the section heading text size. (#127)
 
 ## Version 2.0.0 · 2026-11-25

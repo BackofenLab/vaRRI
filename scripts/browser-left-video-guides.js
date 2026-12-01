@@ -66,6 +66,13 @@ async function touchVideo(page, output) {
 }
 
 export async function exerciseLeftVideoGuides(page, output) {
+  assert.ok(await page.locator('[data-help-video]').evaluateAll(icons =>
+    icons.length > 0 && icons.every(icon => icon.tabIndex === -1)));
+  await page.locator('#fastaInputBtn').focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#sequence').evaluate(field => field === document.activeElement), true);
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.locator('#fastaInputBtn').evaluate(button => button === document.activeElement), true);
   const initial = await fieldValues(page);
   const mediaRequests = [];
   const record = request => { if (/\.webm(?:\?|$)/.test(request.url())) mediaRequests.push(request.url()); };

@@ -10,6 +10,8 @@ import { exercisePositionControlsUI } from './browser-position-ui.js';
 import { exerciseTextAnnotationUI } from './browser-text-ui.js';
 import { exerciseSequenceNames } from './browser-sequence-names.js';
 import { checkFastaInput } from './browser-fasta-input.js';
+import { checkInputGuidance } from './browser-input-guidance.js';
+import { checkIndexErrors } from './browser-index-errors.js';
 import { exerciseLeftVideoGuides } from './browser-left-video-guides.js';
 import { checkInputHighlights } from './browser-input-highlights.js';
 import { checkCrossingRriExample } from './browser-crossing-rri.js';
@@ -104,6 +106,13 @@ async function main() {
     });
     phase = 'initial viewer load';
     await page.goto(origin + '/index.html', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('#sequence').inputValue(), '');
+    assert.equal(await page.locator('#structure').inputValue(), '');
+    assert.equal(await page.locator('#rendering-canvas svg').count(), 0);
+    assert.equal(await page.locator('#selectedExampleName').textContent(), 'Select an example for preview');
+    await checkInputGuidance(page);
+    await page.locator('#exampleDropdownTrigger').click();
+    await page.locator('[data-example="2mol"]').click();
     await ready(page);
     phase = 'left-panel video guides';
     await exerciseLeftVideoGuides(page, output);
@@ -173,6 +182,8 @@ async function main() {
     // A clean URL isolates dialog behavior from the catalog's annotations.
     const initial = new URLSearchParams({ sequence: 'ACGU&UGCA', structure: '((..&..))',
       highlighting: 'nothing', backgroundhighlighting: 'nothing', forceLayout: '0' });
+    phase = 'incompatible annotations and start-index errors';
+    await checkIndexErrors(page, origin);
     phase = 'linked input highlights';
     await page.goto(`${origin}/index.html?${initial}`, { waitUntil: 'networkidle' });
     await ready(page);

@@ -1,10 +1,11 @@
 import { viewerComponent } from './context.js';
+import SectionError from './section-error.js';
 import VideoHelp from './video-help.js';
 
 export default viewerComponent('profile-panel', `<aside class="panel control-panel" aria-label="Probability profiles">
       <details class="control-group" name="controls-accordion">
         <summary>
-          Probability Profiles <small>(Accessibility, ...)</small>
+          Probability Profiles <small>(Accessibility, ...)</small> <SectionError section="profiles" />
           <span id="profileCounterUI" class="list-counter">{{ actions.profileCount() ? '(' + actions.profileCount() + ')' : '' }}</span>
         </summary>
         <div class="control-group-body">
@@ -60,4 +61,4 @@ export default viewerComponent('profile-panel', `<aside class="panel control-pan
           </div>
         </div>
       </details>
-    </aside>`, { VideoHelp });
+    </aside>`, { VideoHelp, SectionError });

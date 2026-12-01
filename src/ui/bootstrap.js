@@ -50,11 +50,11 @@ export function createViewerApp(options = {}) {
     actions.clearAll();
     const params = new URLSearchParams(document.defaultView.location.search);
     if (params.size) actions.loadAllUrlParameters(params);
-    if ([...params.keys()].some(key => key !== 'showHelpVideoOnHover')) {
+    if (state.fields.sequence || state.fields.structure) {
       await nextTick();
       if (unmounted) return;
       await actions.runVisualization();
-    } else await actions.loadExample('2mol');
+    }
     await nextTick();
   })();
   return {

@@ -24,11 +24,14 @@ test('all example settings and annotations survive JSON replacement, including t
   }
 });
 
-test('a preference-only link opens the default example and carries click-only help through session changes', async () => {
+test('a preference-only link starts empty and carries click-only help through session changes', async () => {
   fixture = await mountViewer({ url: 'http://localhost/?showHelpVideoOnHover=0' });
   const { view, renderSpy, flush } = fixture;
   const setting = document.getElementById('showHelpVideoOnHover');
-  expect(view.state.selectedExample).toBe('2mol');
+  expect(view.state.selectedExample).toBeNull();
+  expect(view.state.fields.sequence).toBe('');
+  expect(view.state.errors).toEqual({});
+  expect(renderSpy).not.toHaveBeenCalled();
   expect(setting.checked).toBe(false);
   await view.actions.loadExample('wu-2024');
   const saved = view.actions.generateJSON();
@@ -48,6 +51,7 @@ test('a preference-only link opens the default example and carries click-only he
 test('partial JSON resets omitted settings, annotations and full-screen state instead of retaining the previous figure', async () => {
   fixture = await mountViewer();
   const { view, api } = fixture;
+  await view.actions.loadExample('2mol');
   view.state.fields.hideFooterAndHeader = true;
   view.state.renderingOnly = true;
   expect(await view.actions.loadJSON(minimal())).toBe(true);
@@ -69,6 +73,7 @@ test.each([
 ])('invalid JSON or data leaves the existing figure intact', async input => {
   fixture = await mountViewer();
   const { view, renderSpy } = fixture;
+  await view.actions.loadExample('2mol');
   const saved = view.actions.generateJSON();
   const calls = renderSpy.mock.calls.length;
   expect(await view.actions.loadJSON(input)).toBe(false);
