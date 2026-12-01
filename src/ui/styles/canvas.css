@@ -59,6 +59,14 @@
   border-color: #9fb9d4;
 }
 
+.highlight-item-main[aria-invalid="true"] {
+  outline: 2px solid #b42318;
+  outline-offset: -2px;
+}
+.highlight-item-main[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--brand-blue);
+}
+
 .highlight-delete {
   border: 1px solid #d9c5c5;
   border-radius: 5px;

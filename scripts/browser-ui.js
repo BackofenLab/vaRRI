@@ -11,6 +11,7 @@ import { exerciseTextAnnotationUI } from './browser-text-ui.js';
 import { exerciseSequenceNames } from './browser-sequence-names.js';
 import { checkFastaInput } from './browser-fasta-input.js';
 import { checkInputGuidance } from './browser-input-guidance.js';
+import { checkIndexErrors } from './browser-index-errors.js';
 import { exerciseLeftVideoGuides } from './browser-left-video-guides.js';
 import { checkInputHighlights } from './browser-input-highlights.js';
 import { checkCrossingRriExample } from './browser-crossing-rri.js';
@@ -181,6 +182,8 @@ async function main() {
     // A clean URL isolates dialog behavior from the catalog's annotations.
     const initial = new URLSearchParams({ sequence: 'ACGU&UGCA', structure: '((..&..))',
       highlighting: 'nothing', backgroundhighlighting: 'nothing', forceLayout: '0' });
+    phase = 'incompatible annotations and start-index errors';
+    await checkIndexErrors(page, origin);
     phase = 'linked input highlights';
     await page.goto(`${origin}/index.html?${initial}`, { waitUntil: 'networkidle' });
     await ready(page);

@@ -1,5 +1,7 @@
 import { reactive } from 'vue';
 
+const emptyAnnotationErrors = () => ({ subsequences: {}, regions: {}, mutations: {} });
+
 export function createViewerState(api, colors) {
   const palette = api.getColors();
   const hex = colors.cssColorToHex;
@@ -31,6 +33,7 @@ export function createViewerState(api, colors) {
     // Keep the help preference across Clear and example or session loads that omit it.
     fields: { ...defaults, showHelpVideoOnHover: true }, errors: {}, message: { text: '', type: '' },
     annotations: { subsequences: [], regions: [], mutations: [], texts: [] },
+    annotationErrors: emptyAnnotationErrors(),
     selectedExample: null, exampleOpen: false, rotation: 0, rotationPreview: 0,
     renderingOnly: false, showFullPage: false, shareCopied: false, viewControlsOpen: true,
     jsonLoading: false, canvasPrompt: '',
@@ -49,7 +52,10 @@ export function createStateActions({ state, defaults, api }) {
     setFieldError(id, message) { state.errors[id] = message; },
     clearFieldError(id) { delete state.errors[id]; },
     clearFieldErrors(ids) { ids.forEach(id => { delete state.errors[id]; }); },
-    clearAllFieldErrors() { Object.keys(state.errors).forEach(id => { delete state.errors[id]; }); },
+    clearAllFieldErrors() {
+      state.errors = {};
+      state.annotationErrors = emptyAnnotationErrors();
+    },
     resetFields(ids) {
       (Array.isArray(ids) ? ids : [ids]).forEach(id => {
         if (id === 'hideFooterAndHeader') return;

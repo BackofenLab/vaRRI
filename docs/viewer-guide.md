@@ -22,7 +22,7 @@
 2. The viewer opens with empty fields. The canvas prompts you for an RNA sequence and its structure. If a later edit prevents rendering, the prompt tells you what to check.
 3. Enter your data in the left panel, or choose **Select an example for preview** to load and draw a built-in example.
 
-A white cross on a red background marks each section with an input error, including folded sections. Hover over the cross for the error message.
+A white cross on a red background marks each section with an input error, including folded sections. Hover over the cross or focus the section heading to read the message. If a start index puts a subsequence highlight, either range of a region highlight, or a point mutation outside its strand, the affected entry has a red outline. Edit the range or mutation position, or correct the start index. Each outline clears as soon as its entry is valid.
 
 
 ### Sequence and Structure Input Fields

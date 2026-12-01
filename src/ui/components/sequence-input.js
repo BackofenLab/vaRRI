@@ -76,16 +76,16 @@ export default viewerComponent('sequence-input', `<aside class="panel control-pa
             <div class="start-index-label-row" v-bind:class="{'has-error': state.errors.startIndex1}">
               <input type="color" id="colorSeq1" class="legend-color js-render-color" title="Select sequence 1 strand colour" v-bind:value="state.fields.colorSeq1" v-on:input="actions.inputField('colorSeq1', $event)" v-on:change="actions.commitField('colorSeq1', $event)">
               <label for="startIndex1">Start&nbsp;1</label>
-              <input type="number" id="startIndex1" v-bind:value="state.fields.startIndex1" v-on:input="actions.inputField('startIndex1', $event)" v-on:change="actions.commitField('startIndex1', $event)" v-on:keydown.enter.prevent="actions.commitField('startIndex1', $event)">
-              <span class="field-tooltip">{{ state.errors.startIndex1 || '' }}</span>
+              <input type="number" id="startIndex1" :aria-invalid="!!state.errors.startIndex1" aria-describedby="startIndex1Error" v-bind:value="state.fields.startIndex1" v-on:input="actions.inputField('startIndex1', $event)" v-on:change="actions.commitField('startIndex1', $event)" v-on:keydown.enter.prevent="actions.commitField('startIndex1', $event)">
+              <span id="startIndex1Error" class="field-tooltip">{{ state.errors.startIndex1 || '' }}</span>
             </div>
           </div>
           <div class="start-index-item">
             <div class="start-index-label-row" v-bind:class="{'has-error': state.errors.startIndex2}">
               <input type="color" id="colorSeq2" class="legend-color js-render-color" title="Select sequence 2 strand colour" v-bind:value="state.fields.colorSeq2" v-on:input="actions.inputField('colorSeq2', $event)" v-on:change="actions.commitField('colorSeq2', $event)">
               <label for="startIndex2">Start&nbsp;2</label>
-              <input type="number" id="startIndex2" v-bind:value="state.fields.startIndex2" v-on:input="actions.inputField('startIndex2', $event)" v-on:change="actions.commitField('startIndex2', $event)" v-on:keydown.enter.prevent="actions.commitField('startIndex2', $event)">
-              <span class="field-tooltip">{{ state.errors.startIndex2 || '' }}</span>
+              <input type="number" id="startIndex2" :aria-invalid="!!state.errors.startIndex2" aria-describedby="startIndex2Error" v-bind:value="state.fields.startIndex2" v-on:input="actions.inputField('startIndex2', $event)" v-on:change="actions.commitField('startIndex2', $event)" v-on:keydown.enter.prevent="actions.commitField('startIndex2', $event)">
+              <span id="startIndex2Error" class="field-tooltip">{{ state.errors.startIndex2 || '' }}</span>
             </div>
           </div>
         </div>
