@@ -5,6 +5,10 @@
 ### Input
 
 - pasting FASTA input directly into the sequence input field opens the FASTA input dialog with the given input
+- section headers show an error icon if one of its inputs is inconsistent
+- no example preloaded (empty initial canvas)
+- canvas shows user guiding text for missing or inconsistent input
+- "Clear Fields" and "Help" buttons are now more present in "Sequence & Structure Input" section
 
 ### Development history
 
