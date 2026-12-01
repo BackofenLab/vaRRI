@@ -40,67 +40,37 @@ export function validateStartIndexCompatibility(api, args, parseProfiles) {
   }
   const sequenceContext = getCompatibilityValidationContext(validatedBase);
   const visiblePositions = getVisibleSequencePositionSets(validatedBase);
-  const highlightErrors = [];
-  for (const highlight of api.getSubsequenceHighlights()) {
-    try {
-      api.createSubsequenceHighlight({
-        sequence: highlight.sequence,
-        range: highlight.range,
-        color: highlight.color
-      }, sequenceContext);
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      highlightErrors.push({
-        id: highlight.id,
-        message: `Start index ${highlight.sequence} is incompatible with subsequence highlight "${highlight.rangeText}": ${message}`,
-        startField: highlight.sequence === '1' ? 'startIndex1' : 'startIndex2'
+  const annotationErrors = [];
+  function checkAnnotation(kind, id, strand, description, validate, focusField) {
+    try { validate(); }
+    catch (error) {
+      annotationErrors.push({
+        kind, id, focusField, startField: `startIndex${strand}`,
+        message: `Start index ${strand} is incompatible with ${description}: ${error?.message || String(error)}`,
       });
     }
   }
-  if (highlightErrors.length) {
-    return { ok: false, message: highlightErrors[0].message, highlightErrors };
+
+  for (const highlight of api.getSubsequenceHighlights()) {
+    checkAnnotation('subsequences', highlight.id, highlight.sequence, `subsequence highlight "${highlight.rangeText}"`,
+      () => api.createSubsequenceHighlight(highlight, sequenceContext));
   }
-  const regions = api.getRegionHighlights();
-  for (const region of regions) {
+  for (const region of api.getRegionHighlights()) {
     for (const strand of ['1', '2']) {
-      try { normaliseRegionRange(region[`sequence${strand}Range`], sequenceContext[strand]); }
-      catch (error) {
-        return {
-          ok: false,
-          message: `Start index ${strand} is incompatible with region highlight "${region.rangeText}": ${error.message}`,
-          focusField: `region${strand}`,
-          startField: `startIndex${strand}`
-        };
-      }
+      checkAnnotation('regions', region.id, strand, `region highlight "${region.rangeText}"`,
+        () => normaliseRegionRange(region[`sequence${strand}Range`], sequenceContext[strand]), `region${strand}`);
     }
   }
-  const mutations = api.getPointMutations();
-  for (const mutation of mutations) {
-    try {
-      const normalized = api.createPointMutation({
-        sequence: mutation.sequence,
-        position: mutation.position,
-        replacement: mutation.replacement,
-        color: mutation.color
-      }, sequenceContext);
+  for (const mutation of api.getPointMutations()) {
+    checkAnnotation('mutations', mutation.id, mutation.sequence, `mutation at ${mutation.position}`, () => {
+      const normalized = api.createPointMutation(mutation, sequenceContext);
       if (!visiblePositions[normalized.sequence].has(normalized.position)) {
-        return {
-          ok: false,
-          message: `Start index ${normalized.sequence} is incompatible with mutation ${normalized.labelText}.`,
-          focusField: 'mutationPosition',
-          startField: normalized.sequence === '1' ? 'startIndex1' : 'startIndex2'
-        };
+        throw new Error(`Mutation ${normalized.labelText} is outside the visible sequence.`);
       }
-    } catch (err) {
-      const message = err && err.message ? err.message : String(err);
-      const mutationSeq = String(mutation.sequence);
-      return {
-        ok: false,
-        message: `Start index ${mutationSeq} is incompatible with mutation at ${mutation.position}: ${message}`,
-        focusField: 'mutationPosition',
-        startField: mutationSeq === '1' ? 'startIndex1' : 'startIndex2'
-      };
-    }
+    }, 'mutationPosition');
+  }
+  if (annotationErrors.length) {
+    return { ok: false, message: annotationErrors[0].message, annotationErrors };
   }
   try {
     parseProfiles(validatedBase, argsWithoutAnnotations);
