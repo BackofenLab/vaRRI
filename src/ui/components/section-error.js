@@ -24,7 +24,7 @@ export default {
     const { state } = inject(VIEWER_CONTEXT);
     const message = computed(() => {
       const messages = fieldsBySection[props.section].map(field => state.errors[field]);
-      if (props.section === 'subsequences') messages.push(...Object.values(state.subsequenceErrors));
+      messages.push(...Object.values(state.annotationErrors[props.section] || {}).flat());
       return [...new Set(messages.filter(Boolean))].join('\n');
     });
     const marker = ref(null), tooltip = ref(null);
@@ -62,12 +62,14 @@ export default {
       const escape = event => { if (event.key === 'Escape') hide(); };
       heading.addEventListener('focus', show);
       heading.addEventListener('blur', hide);
+      heading.addEventListener('click', hide);
       win.addEventListener('scroll', position, true);
       win.addEventListener('resize', position);
       win.addEventListener('keydown', escape);
       cleanup(() => {
         heading.removeEventListener('focus', show);
         heading.removeEventListener('blur', hide);
+        heading.removeEventListener('click', hide);
         win.removeEventListener('scroll', position, true);
         win.removeEventListener('resize', position);
         win.removeEventListener('keydown', escape);

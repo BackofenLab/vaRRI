@@ -182,7 +182,7 @@ async function main() {
     // A clean URL isolates dialog behavior from the catalog's annotations.
     const initial = new URLSearchParams({ sequence: 'ACGU&UGCA', structure: '((..&..))',
       highlighting: 'nothing', backgroundhighlighting: 'nothing', forceLayout: '0' });
-    phase = 'incompatible subsequence ranges and start-index errors';
+    phase = 'incompatible annotations and start-index errors';
     await checkIndexErrors(page, origin);
     phase = 'linked input highlights';
     await page.goto(`${origin}/index.html?${initial}`, { waitUntil: 'networkidle' });

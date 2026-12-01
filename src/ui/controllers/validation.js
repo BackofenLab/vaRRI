@@ -68,8 +68,11 @@ export function createValidationController({ api, state, actions }) {
       }
     }
     const compatibility = validateStartIndexCompatibility(args);
-    for (const { id, startField, message } of compatibility.highlightErrors || []) {
-      state.subsequenceErrors[id] = message;
+    for (const { kind, id, startField, focusField, message } of compatibility.annotationErrors || []) {
+      const errors = state.annotationErrors[kind];
+      errors[id] ??= [];
+      errors[id].push(message);
+      if (focusField && !state.errors[focusField]) actions.setFieldError(focusField, message);
       if (!state.errors[startField]) actions.setFieldError(startField, message);
     }
     if (valid && !compatibility.ok) {
