@@ -56,6 +56,33 @@ describe('shared example catalog', () => {
     expect(validated.molecules).toBe('2');
   });
 
+  test.each([
+    ['coronel-tellez-2022', 'fdhA', 'IsrR', 16, [
+      { text: 'CRR3', size: 14, italic: false },
+      { text: 'CRR2', size: 14, italic: false },
+    ]],
+    ['wu-2024', 'mlaA', 'ArcZ', 14, [
+      { text: 'mlaA-M2', size: 12, italic: true },
+      { text: 'ArcZ-M2', size: 12, italic: false },
+    ]],
+  ])('%s places the publication labels on a static linear interaction',
+    (id, seqName1, seqName2, nameSize, labels) => {
+      const { fields, annotations } = decodeExample(examples[id]);
+      expect(fields).toMatchObject({ seqName1, seqName2, forceLayout: false, forceLayoutLinearRRI: true });
+      const name = { size: nameSize, color: '#000000' };
+      const expected = [
+        { ...name, text: seqName1, sequenceNameFor: '1', italic: true },
+        { ...name, text: seqName2, sequenceNameFor: '2', italic: false },
+        ...labels.map(label => ({ ...label, color: '#ff00ff', sequenceNameFor: null })),
+      ];
+      expect(annotations.textAnnotations).toHaveLength(expected.length);
+      for (const label of expected) {
+        expect(annotations.textAnnotations).toContainEqual(expect.objectContaining({
+          ...label, bold: true, anchor: null, position: { x: expect.any(Number), y: expect.any(Number) },
+        }));
+      }
+    });
+
   test('stored JSON sessions retain the showcased annotations', () => {
     const coronel = decodeExample(examples['coronel-tellez-2022']);
     expect(coronel.fields).toMatchObject({
@@ -64,6 +91,8 @@ describe('shared example catalog', () => {
       backgroundhighlighting: 'nothing',
     });
     expect(coronel.annotations.subsequenceHighlights).toHaveLength(4);
+    expect(coronel.annotations.subsequenceHighlights).toContainEqual(
+      expect.objectContaining({ sequence: '1', range: [[102, 104]], color: '#45b900' }));
     expect(coronel.fields.profileData1).not.toBe('');
     expect(coronel.fields.profileData2).not.toBe('');
 

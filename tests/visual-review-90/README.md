@@ -17,3 +17,12 @@ hides viewer chrome during capture, so UI layout changes do not rewrite RNA
 geometry fixtures. Viewer controls have separate Chromium and Firefox coverage.
 Recording requires an explicit `--update --revision FULL_SOURCE_COMMIT_SHA`
 after geometry review; do not regenerate them to mask a test failure.
+
+## SHAPE highlight review
+
+The Coronel-Tellez fixture uses the revision listed in its manifest entry.
+Compared with a fresh render of `3ee2f0e` in the same Chromium version, the
+only change across 540 SVG shapes was the stroke at fdhA positions 102–104
+(`#0e7a06` to `#45b900`). All 656 changed pixels were within that highlight.
+The runner disables linear layout and text annotations to isolate geometry.
+The browser UI tests check the saved labels when selecting the examples.

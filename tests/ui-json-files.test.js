@@ -24,8 +24,13 @@ test('all example settings and annotations survive JSON replacement, including t
   }
 });
 
-test('a preference-only link starts empty and carries click-only help through session changes', async () => {
-  fixture = await mountViewer({ url: 'http://localhost/?showHelpVideoOnHover=0' });
+test('a preference-only link starts empty and keeps click-only help until a session overrides it', async () => {
+  fixture = await mountViewer({
+    url: 'http://localhost/?showHelpVideoOnHover=0',
+    modifyExamples(examples) {
+      examples.minimal = { name: 'Minimal example', vaRRIParams: JSON.parse(minimal()) };
+    },
+  });
   const { view, renderSpy, flush } = fixture;
   const setting = document.getElementById('showHelpVideoOnHover');
   expect(view.state.selectedExample).toBeNull();
@@ -33,7 +38,7 @@ test('a preference-only link starts empty and carries click-only help through se
   expect(view.state.errors).toEqual({});
   expect(renderSpy).not.toHaveBeenCalled();
   expect(setting.checked).toBe(false);
-  await view.actions.loadExample('wu-2024');
+  await view.actions.loadExample('minimal');
   const saved = view.actions.generateJSON();
   expect(JSON.parse(saved).fields.showHelpVideoOnHover).toBe(false);
 
@@ -46,6 +51,8 @@ test('a preference-only link starts empty and carries click-only help through se
   view.actions.clearAll();
   expect(await view.actions.loadJSON(minimal())).toBe(true);
   expect(setting.checked).toBe(false);
+  await view.actions.loadExample('wu-2024');
+  expect(setting.checked).toBe(true);
 });
 
 test('partial JSON resets omitted settings, annotations and full-screen state instead of retaining the previous figure', async () => {

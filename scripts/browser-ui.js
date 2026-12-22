@@ -176,6 +176,12 @@ async function main() {
       assert.equal(await page.locator('#sequence').inputValue(), example.vaRRIParams.fields.sequence);
       assert.equal(await page.locator('#structure').inputValue(), example.vaRRIParams.fields.structure);
       assert.ok(await page.locator('#rendering-canvas circle[node_type="nucleotide"]').count() > 0);
+      const labels = example.vaRRIParams.annotations.textAnnotations;
+      if (labels) {
+        const rendered = await page.locator('#rendering-canvas [data-varri-text] text:visible').allTextContents();
+        assert.deepEqual(rendered.sort(), labels.filter(label => label.position).map(label => label.text).sort(),
+          id + ': the canvas shows the positioned labels from the saved session');
+      }
       if (id === 'crossing-rri') await checkCrossingRriExample(page, output);
     }
 
