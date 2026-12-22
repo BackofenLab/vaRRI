@@ -12,6 +12,7 @@
 
 ### Development history
 
+- 2026-12-22 12:44 UTC — The two literature examples now use linear layouts with strand names, CRR2 and CRR3 labels for the SHAPE example, and M2 labels for the mutation example. (d1174d0)
 - 2026-12-01 14:12 UTC — Region highlights and point mutations now show a red outline when a start index makes them invalid. Each outline clears when its annotation is valid again. (PR #132)
 - 2026-11-30 13:53 UTC — Clear and Help share a size, section errors have larger tooltips, and incompatible subsequence highlights have red outlines. (#129, PR #131)
 - 2026-11-30 13:17 UTC — Section headings show a red cross with error details until all fields in the section are valid. (#129)
