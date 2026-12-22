@@ -2,13 +2,20 @@
 
 ## Unreleased changes
 
-### Input
+### Development history
 
-- pasting FASTA input directly into the sequence input field opens the FASTA input dialog with the given input
-- section headers show an error icon if one of its inputs is inconsistent
-- no example preloaded (empty initial canvas)
-- canvas shows user guiding text for missing or inconsistent input
-- "Clear Fields" and "Help" buttons are now more present in "Sequence & Structure Input" section
+## Version 2.1.0 · 2026-12-22
+
+### Input and validation
+
+- Paste FASTA records into a Sequence field to review them in the import dialog.
+- The viewer starts with an empty canvas and explains missing or inconsistent inputs. It clears outdated drawings when validation fails.
+- Section headings flag errors even when collapsed. Red outlines identify invalid subsequence highlights, region highlights and point mutations after a change to the start index.
+- Clear Fields and Help are easier to find. Tab and Shift+Tab skip inline video guides.
+
+### Literature examples
+
+- Both examples use linear layouts with strand names. The SHAPE example labels CRR2 and CRR3, and the mutation example labels M2.
 
 ### Development history
 

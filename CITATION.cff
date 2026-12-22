@@ -25,10 +25,9 @@ authors:
     affiliation: University of Freiburg, Germany
     orcid: 'https://orcid.org/0000-0001-8231-3323'
   - name: Bioinformatics Lab, University of Freiburg
-    affiliation: Department of Computer Science, University of Freiburg
     website: 'https://www.bioinformatics.uni-freiburg.de/'
-version: 2.0.0
-date-released: '2026-11-25'
+version: 2.1.0
+date-released: '2026-12-22'
 repository-code: 'https://github.com/BackofenLab/vaRRI'
 url: 'https://backofenlab.github.io/vaRRI/'
 abstract: >-
